@@ -1,0 +1,40 @@
+name: Test camera-graph cask
+
+on:
+  push:
+    paths:
+      - "Casks/camera-graph.rb"
+      - ".github/workflows/test-camera-graph.yml"
+  pull_request:
+    paths:
+      - "Casks/camera-graph.rb"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-15
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_ANALYTICS: "1"
+    steps:
+      - name: Tap this commit
+        run: |
+          brew tap iziestratt/tap "https://github.com/${GITHUB_REPOSITORY}"
+          cd "$(brew --repo iziestratt/tap)"
+          git fetch -q origin "${GITHUB_SHA}"
+          git checkout -q "${GITHUB_SHA}"
+      - name: Style
+        run: brew style --cask iziestratt/tap/camera-graph
+      - name: Audit
+        run: brew audit --cask --strict --online iziestratt/tap/camera-graph
+      - name: Install
+        run: |
+          brew install --cask iziestratt/tap/camera-graph
+          test -d "/Applications/Camera Graph.app"
+      - name: Uninstall
+        run: |
+          brew uninstall --cask --zap iziestratt/tap/camera-graph
+          test ! -e "/Applications/Camera Graph.app"
