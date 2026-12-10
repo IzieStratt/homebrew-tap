@@ -4,8 +4,7 @@ cask "camera-graph" do
   version "3.2.0"
   sha256 "52ae5ed6645b71a2e7215e043499afbb0abeb02ed0be0d2807b0998234c31dd0"
 
-  url "https://github.com/Remixee/cameragraph-releases/releases/download/v#{version}/Camera-Graph.dmg",
-      verified: "github.com/Remixee/cameragraph-releases/"
+  url "https://github.com/Remixee/cameragraph-releases/releases/download/v#{version}/Camera-Graph.dmg"
   name "Camera Graph"
   desc "Record, livestream and make virtual cameras from multiple video sources"
   homepage "https://cameragraph.app/"
