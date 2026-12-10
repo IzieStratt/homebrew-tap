@@ -23,6 +23,7 @@ made with the developer's OK. It installs the developer's own signed DMG from
 and changes nothing in it.
 
 - Needs macOS 15 or later on Apple silicon.
-- The app updates itself, so `brew upgrade` leaves it alone unless you pass `--greedy`.
+- This tap checks for new Mac releases every hour and bumps the cask automatically.
+- The app also updates itself, so `brew upgrade` leaves it alone unless you pass `--greedy`.
 - Problems with the cask: open an issue here. Problems with the app itself: contact the
   developer through [cameragraph.app](https://cameragraph.app/), not here.

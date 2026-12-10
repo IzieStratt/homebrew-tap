@@ -1,0 +1,88 @@
+name: Bump camera-graph cask
+
+# Camera Graph's releases live in someone else's repo, which can't notify this one,
+# so this checks for a new Mac release every hour and bumps the cask when it finds one.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+    inputs:
+      pretend_version:
+        description: "Test only: pretend the cask is at this older version"
+        required: false
+        default: ""
+      dry_run:
+        description: "Test only: do everything except push"
+        type: boolean
+        default: false
+
+concurrency:
+  group: bump-camera-graph
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      updated: ${{ steps.check.outputs.updated }}
+      version: ${{ steps.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pretend older version (test only)
+        if: inputs.pretend_version != ''
+        env:
+          PRETEND: ${{ inputs.pretend_version }}
+        run: sed -i "s/^  version \".*\"$/  version \"${PRETEND}\"/" Casks/camera-graph.rb
+      - name: Look for a newer Mac release
+        id: check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: .github/scripts/bump-camera-graph.sh --check
+
+  update:
+    needs: check
+    if: needs.check.outputs.updated == 'true'
+    runs-on: macos-15
+    permissions:
+      contents: write
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_ANALYTICS: "1"
+      HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pretend older version (test only)
+        if: inputs.pretend_version != ''
+        env:
+          PRETEND: ${{ inputs.pretend_version }}
+        run: sed -i '' "s/^  version \".*\"$/  version \"${PRETEND}\"/" Casks/camera-graph.rb
+      - name: Bump version and sha256
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: .github/scripts/bump-camera-graph.sh
+      - name: Commit locally
+        env:
+          VERSION: ${{ needs.check.outputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Casks/camera-graph.rb
+          git diff --cached --quiet || git commit -m "camera-graph ${VERSION}"
+          git diff HEAD --stat
+      - name: Test the bumped cask
+        run: |
+          brew tap iziestratt/tap "${GITHUB_WORKSPACE}"
+          brew trust iziestratt/tap
+          brew style --cask iziestratt/tap/camera-graph
+          brew audit --cask --strict --online iziestratt/tap/camera-graph
+          brew install --cask iziestratt/tap/camera-graph
+          test -d "/Applications/Camera Graph.app"
+          brew uninstall --cask --zap iziestratt/tap/camera-graph
+      - name: Push
+        if: inputs.dry_run != true
+        run: |
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
