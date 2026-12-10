@@ -2,7 +2,10 @@
 
 ```sh
 brew tap iziestratt/tap
+brew trust iziestratt/tap
 ```
+
+Newer Homebrew asks you to trust a third-party tap once before it will load casks from it.
 
 ## Casks
 

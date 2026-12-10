@@ -26,6 +26,7 @@ jobs:
           cd "$(brew --repo iziestratt/tap)"
           git fetch -q origin "${GITHUB_SHA}"
           git checkout -q "${GITHUB_SHA}"
+          brew trust iziestratt/tap
       - name: Style
         run: brew style --cask iziestratt/tap/camera-graph
       - name: Audit
