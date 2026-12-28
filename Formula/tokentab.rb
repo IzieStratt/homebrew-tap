@@ -1,8 +1,8 @@
 class Tokentab < Formula
   desc "Sync local AI coding agent usage to your tokenmaxxing.sh profile"
   homepage "https://github.com/IzieStratt/tokentab"
-  url "https://github.com/IzieStratt/tokentab/archive/refs/tags/v0.3.0.tar.gz"
-  sha256 "268cb5684ca9ba82acb2f7976082c222aa96c811b49c729aa22c1500ea5a38af"
+  url "https://github.com/IzieStratt/tokentab/archive/refs/tags/v0.4.0.tar.gz"
+  sha256 "0689860cc2c8681fe38901905ed369e5082e4c8099e6be8963172c465f0b6c2b"
   license "MIT"
 
   depends_on "ccusage"
