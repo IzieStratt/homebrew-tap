@@ -1,8 +1,8 @@
 class FnSwitch < Formula
   desc "Turns on the standard function keys toggle while chosen apps are open"
   homepage "https://github.com/IzieStratt/fn-switch"
-  url "https://github.com/IzieStratt/fn-switch/archive/refs/tags/v1.0.0.tar.gz"
-  sha256 "b607b7ecf243056f04120b03b764bfcdc27067f36f598fd75aa0c5eb544a7fec"
+  url "https://github.com/IzieStratt/fn-switch/archive/refs/tags/v1.0.1.tar.gz"
+  sha256 "95a818194c09851c304054ecb6863c354fab77b4cc0aa57c302e677bdfa05589"
   license "AGPL-3.0-only"
 
   depends_on macos: :ventura
