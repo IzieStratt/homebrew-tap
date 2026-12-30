@@ -14,6 +14,12 @@ Newer Homebrew asks you to trust a third-party tap once before it will load cask
 | `vibetime` | `brew install --cask iziestratt/tap/vibetime` | My own app. |
 | `camera-graph` | `brew install --cask iziestratt/tap/camera-graph` | Community cask, see below. |
 
+## Formulae
+
+| Formula | Install | Notes |
+| --- | --- | --- |
+| `fn-switch` | `brew install iziestratt/tap/fn-switch` | [Function key toggle](https://github.com/IzieStratt/fn-switch) for Minecraft and other apps. |
+
 ## Camera Graph (unofficial community cask)
 
 [Camera Graph](https://cameragraph.app/) is made by Chase Farmer (RMX Media), not by me.
